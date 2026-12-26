@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# اقرأ نصاً بصوتك المستنسخ من الطرفية
+set -euo pipefail
+SELF="$(readlink -f "${BASH_SOURCE[0]}")"
+ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
+export KAI_APP_HOME="$ROOT"
+exec /usr/bin/python3 "$ROOT/app/assistant.py" "$@"

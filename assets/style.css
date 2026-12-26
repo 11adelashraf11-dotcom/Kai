@@ -1,0 +1,485 @@
+/* ==================================================================
+   Kai v6 — لغة بصرية هادئة: أزرق رمادي، لمسات سماوية، وزجاج داكن.
+   الأنماط تُحمّل فوق Adwaita، لذا تعمل في الوضعين الفاتح والداكن.
+   ================================================================== */
+
+@define-color accent_color #7d95d6;
+@define-color accent_bg_color #55689c;
+@define-color accent_fg_color #f6f8ff;
+@define-color destructive_color #c47b7b;
+@define-color destructive_bg_color #a15454;
+@define-color destructive_fg_color #fff7f7;
+@define-color success_color #7fb7a0;
+@define-color warning_color #c9a86a;
+
+window.kai-window {
+    background-color: @window_bg_color;
+    background-image: linear-gradient(155deg, alpha(@accent_bg_color, 0.11), transparent 42%);
+}
+
+.kai-body {
+    background: transparent;
+}
+
+.kai-content {
+    background: transparent;
+}
+
+/* ------------------------------------------------------------------
+   الشريط العلوي
+   ------------------------------------------------------------------ */
+.kai-topbar {
+    background: alpha(@window_bg_color, 0.72);
+    border-bottom: 1px solid alpha(@borders, 0.55);
+    box-shadow: none;
+}
+
+.kai-brand {
+    font-weight: 800;
+    font-size: 1.32em;
+    letter-spacing: 0.30em;
+    color: @window_fg_color;
+    margin-top: 2px;
+}
+
+.kai-page-title {
+    font-size: 0.82em;
+    color: alpha(@window_fg_color, 0.62);
+    letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------------
+   شارة الحالة في الشريط العلوي
+   ------------------------------------------------------------------ */
+.kai-pill {
+    border-radius: 999px;
+    padding: 4px 12px;
+    background: alpha(@accent_bg_color, 0.13);
+    border: 1px solid alpha(@accent_bg_color, 0.22);
+    color: @window_fg_color;
+    box-shadow: none;
+}
+
+.kai-pill:hover {
+    background: alpha(@accent_bg_color, 0.22);
+}
+
+.kai-pill-label {
+    font-size: 0.86em;
+    font-weight: 600;
+}
+
+.kai-status-dot {
+    font-size: 0.80em;
+    color: alpha(@window_fg_color, 0.45);
+}
+
+.dot-idle { color: #58c8d8; }
+.dot-active { color: #56d6a0; }
+.dot-thinking { color: #e0b45c; }
+.dot-speaking { color: #cf8fe6; }
+.dot-off { color: alpha(@window_fg_color, 0.38); }
+.dot-error { color: #e07a7a; }
+
+/* ------------------------------------------------------------------
+   الشريط الجانبي الزجاجي
+   ------------------------------------------------------------------ */
+.kai-sidebar {
+    background: alpha(@window_bg_color, 0.86);
+    border: 1px solid alpha(@borders, 0.65);
+    border-radius: 20px;
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+}
+
+.kai-sidebar-scroll {
+    background: transparent;
+}
+
+.kai-sidebar-scroll viewport {
+    background: transparent;
+}
+
+.kai-sidebar-brand {
+    font-weight: 800;
+    font-size: 1.5em;
+    letter-spacing: 0.34em;
+    color: @window_fg_color;
+}
+
+.kai-sidebar-tagline {
+    font-size: 0.82em;
+    color: alpha(@window_fg_color, 0.58);
+}
+
+.kai-nav-item {
+    background: transparent;
+    border-radius: 12px;
+    padding: 9px 12px;
+    color: alpha(@window_fg_color, 0.86);
+    box-shadow: none;
+    border: 1px solid transparent;
+    transition: background 140ms ease, border-color 140ms ease;
+}
+
+.kai-nav-item:hover {
+    background: alpha(@accent_bg_color, 0.10);
+    border-color: alpha(@accent_bg_color, 0.12);
+}
+
+.kai-nav-item.active {
+    background: alpha(@accent_bg_color, 0.20);
+    border-color: alpha(@accent_bg_color, 0.28);
+    color: @window_fg_color;
+}
+
+.kai-badge {
+    font-size: 0.66em;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    color: #8fd8d0;
+    background: alpha(#3f9c92, 0.16);
+    border: 1px solid alpha(#3f9c92, 0.30);
+    border-radius: 999px;
+    padding: 1px 7px;
+}
+
+.kai-agent-card {
+    background: alpha(@accent_bg_color, 0.08);
+    border: 1px solid alpha(@accent_bg_color, 0.14);
+    border-radius: 14px;
+    padding: 11px 12px;
+}
+
+.kai-agent-label {
+    font-size: 0.90em;
+    font-weight: 600;
+}
+
+.kai-agent-hint {
+    font-size: 0.78em;
+    color: alpha(@window_fg_color, 0.60);
+}
+
+/* ------------------------------------------------------------------
+   المسرح: مجسم بملء المساحة
+   ------------------------------------------------------------------ */
+.kai-stage {
+    background: #05060c;
+}
+
+.kai-local-chip {
+    background: rgba(8, 12, 22, 0.52);
+    border: 1px solid rgba(150, 185, 255, 0.18);
+    border-radius: 999px;
+    padding: 5px 12px;
+    color: rgba(226, 238, 255, 0.80);
+}
+
+.kai-local-chip image {
+    color: #8fd8cf;
+}
+
+.kai-local-label {
+    font-size: 0.78em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgba(226, 238, 255, 0.86);
+}
+
+/* ------------------------------------------------------------------
+   طبقة التحكم العائمة فوق المشهد (داكنة دائماً)
+   ------------------------------------------------------------------ */
+.kai-hud {
+    background: rgba(7, 10, 19, 0.62);
+    border: 1px solid rgba(150, 185, 255, 0.16);
+    border-radius: 20px;
+    padding: 14px 18px;
+    box-shadow: 0 20px 54px rgba(0, 0, 0, 0.42);
+    color: rgba(232, 240, 255, 0.92);
+}
+
+.kai-hud-title {
+    color: #f2f7ff;
+    font-weight: 700;
+    font-size: 1.02em;
+}
+
+.kai-hud-sub {
+    color: rgba(210, 225, 250, 0.66);
+    font-size: 0.86em;
+}
+
+.kai-hud-reply {
+    color: rgba(214, 232, 255, 0.90);
+    background: rgba(120, 155, 220, 0.10);
+    border-left: 3px solid rgba(120, 200, 235, 0.55);
+    border-radius: 8px;
+    padding: 7px 10px;
+    font-size: 0.90em;
+}
+
+.kai-hud-label {
+    color: rgba(210, 225, 250, 0.60);
+    font-size: 0.80em;
+}
+
+.kai-hud-status {
+    color: rgba(190, 210, 240, 0.52);
+    font-size: 0.78em;
+}
+
+.kai-hud status {
+    color: rgba(190, 210, 240, 0.55);
+    font-size: 0.78em;
+}
+
+.kai-hud-linked button {
+    color: rgba(226, 238, 255, 0.82);
+    background: rgba(120, 155, 220, 0.10);
+    border: 1px solid rgba(150, 185, 255, 0.14);
+    font-size: 0.82em;
+    padding: 4px 10px;
+    box-shadow: none;
+}
+
+.kai-hud-linked button:hover {
+    background: rgba(120, 155, 220, 0.18);
+}
+
+.kai-hud-linked button:checked {
+    background: rgba(110, 195, 225, 0.22);
+    border-color: rgba(130, 215, 240, 0.38);
+    color: #f4fbff;
+}
+
+.kai-hud-drop {
+    min-height: 28px;
+    font-size: 0.82em;
+}
+
+.kai-hud-drop button {
+    color: rgba(232, 240, 255, 0.88);
+    background: rgba(120, 155, 220, 0.10);
+    border: 1px solid rgba(150, 185, 255, 0.14);
+    box-shadow: none;
+}
+
+.kai-hud-drop popover {
+    color: @window_fg_color;
+}
+
+.kai-hud-scale trough {
+    min-height: 5px;
+    border-radius: 999px;
+    background: rgba(150, 185, 255, 0.16);
+}
+
+.kai-hud-scale trough highlight {
+    background: linear-gradient(90deg, rgba(110, 200, 230, 0.85), rgba(150, 130, 230, 0.85));
+    border-radius: 999px;
+}
+
+.kai-hud-scale slider {
+    background: #e9f4ff;
+    border: 1px solid rgba(120, 180, 220, 0.7);
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------------------
+   بطاقة الوكيل والصفحات
+   ------------------------------------------------------------------ */
+.kai-hero-card {
+    background: alpha(@accent_bg_color, 0.09);
+    border: 1px solid alpha(@accent_bg_color, 0.18);
+    border-radius: 16px;
+    padding: 16px 18px;
+}
+
+.hint-card {
+    background: alpha(@accent_bg_color, 0.13);
+    border: 1px solid alpha(@accent_bg_color, 0.22);
+    border-radius: 12px;
+    padding: 14px 16px;
+}
+
+.text-scroll {
+    background: alpha(@accent_bg_color, 0.06);
+    border: 1px solid alpha(@accent_bg_color, 0.14);
+    border-radius: 10px;
+}
+
+textview.greeting-text,
+.greeting-text text {
+    background: transparent;
+    font-size: 1.08em;
+}
+
+.timer {
+    font-feature-settings: "tnum";
+    min-width: 4.5em;
+}
+
+.record-level trough {
+    min-height: 10px;
+    border-radius: 999px;
+}
+
+.record-level block.filled {
+    border-radius: 999px;
+}
+
+.engine-log {
+    font-family: monospace;
+    font-size: 0.9em;
+}
+
+/* شريط تمرير رفيع وهادئ */
+scrollbar slider {
+    min-width: 6px;
+    min-height: 6px;
+    border-radius: 999px;
+    background: alpha(@window_fg_color, 0.18);
+}
+
+scrollbar slider:hover {
+    background: alpha(@window_fg_color, 0.28);
+}
+
+.kai-version {
+    font-size: 0.66em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: alpha(@window_fg_color, 0.72);
+    background: alpha(@window_fg_color, 0.08);
+    border: 1px solid alpha(@window_fg_color, 0.14);
+    border-radius: 999px;
+    padding: 1px 8px;
+}
+
+/* ==================================================================
+   معالج البداية
+   ================================================================== */
+.kai-wizard-window {
+    background: @window_bg_color;
+}
+
+.kai-wizard {
+    background: transparent;
+}
+
+.wizard-title {
+    font-size: 1.7em;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.wizard-subtitle {
+    font-size: 1.0em;
+    color: alpha(@window_fg_color, 0.70);
+    line-height: 1.45;
+}
+
+.wizard-kicker {
+    font-size: 0.78em;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    color: @accent_color;
+}
+
+.wizard-hero {
+    background: alpha(@accent_color, 0.10);
+    border: 1px solid alpha(@accent_color, 0.22);
+    border-radius: 18px;
+    padding: 18px;
+}
+
+.wizard-hero-icon {
+    color: @accent_color;
+}
+
+.wizard-point {
+    padding: 10px 12px;
+    background: alpha(@window_fg_color, 0.035);
+    border-radius: 12px;
+}
+
+.wizard-card {
+    background: alpha(@window_fg_color, 0.045);
+    border: 1px solid alpha(@window_fg_color, 0.10);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.wizard-note {
+    background: alpha(@accent_color, 0.08);
+    border: 1px solid alpha(@accent_color, 0.16);
+    border-radius: 14px;
+    padding: 14px;
+}
+
+.wizard-theme-row {
+    padding: 4px 2px;
+}
+
+.wizard-theme {
+    border-radius: 10px;
+    padding: 6px 14px;
+}
+
+.wizard-theme:checked {
+    background: alpha(@accent_color, 0.22);
+    color: @window_fg_color;
+}
+
+.wizard-scene {
+    border-radius: 12px;
+    border: 1px solid alpha(@window_fg_color, 0.08);
+    background: alpha(@window_fg_color, 0.03);
+    padding: 2px;
+}
+
+.wizard-scene:hover {
+    background: alpha(@accent_color, 0.10);
+    border-color: alpha(@accent_color, 0.22);
+}
+
+.wizard-scene:checked {
+    background: alpha(@accent_color, 0.20);
+    border-color: alpha(@accent_color, 0.42);
+    box-shadow: 0 0 0 1px alpha(@accent_color, 0.30);
+}
+
+.wizard-scene-name {
+    font-size: 0.80em;
+    font-weight: 650;
+}
+
+.wizard-badge {
+    font-size: 0.62em;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: alpha(@accent_color, 0.95);
+}
+
+.wizard-preview {
+    border-radius: 16px;
+    border: 1px solid alpha(@window_fg_color, 0.12);
+    background: #090c16;
+    min-height: 220px;
+}
+
+.wizard-timer {
+    font-size: 2.0em;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: @accent_color;
+}
+
+.wizard-dot {
+    font-size: 0.62em;
+    color: alpha(@window_fg_color, 0.22);
+}
+
+.wizard-dot.active {
+    color: @accent_color;
+}

@@ -1,0 +1,152 @@
+/* ==================================================================
+   Kai v6 — لوحة فاتحة صريحة.
+   تُحمّل فقط في الوضع الفاتح/النهاري، فوق أنماط النظام، لأن بعض
+   سمات Zorin تعرّف ألواناً داكنة فقط ولا تتبع Adwaita ColorScheme.
+   ================================================================== */
+
+@define-color window_bg_color #f3f5fa;
+@define-color window_fg_color #1c2532;
+@define-color view_bg_color #ffffff;
+@define-color view_fg_color #1c2532;
+@define-color text_view_bg_color #ffffff;
+@define-color text_view_fg_color #1c2532;
+
+@define-color headerbar_bg_color #eef1f7;
+@define-color headerbar_fg_color #1c2532;
+@define-color headerbar_border_color #d7dce6;
+@define-color headerbar_backdrop_color #eef1f7;
+@define-color headerbar_shade_color rgba(28, 37, 50, 0.07);
+
+@define-color sidebar_bg_color #eef1f7;
+@define-color sidebar_fg_color #1c2532;
+@define-color sidebar_backdrop_color #eef1f7;
+@define-color sidebar_shade_color rgba(28, 37, 50, 0.05);
+@define-color secondary_sidebar_bg_color #f6f8fc;
+@define-color secondary_sidebar_fg_color #1c2532;
+@define-color secondary_sidebar_backdrop_color #f6f8fc;
+@define-color secondary_sidebar_shade_color rgba(28, 37, 50, 0.05);
+
+@define-color card_bg_color #ffffff;
+@define-color card_fg_color #1c2532;
+@define-color card_shade_color rgba(28, 37, 50, 0.07);
+@define-color dialog_bg_color #ffffff;
+@define-color dialog_fg_color #1c2532;
+@define-color popover_bg_color #ffffff;
+@define-color popover_fg_color #1c2532;
+@define-color toast_bg_color rgba(28, 37, 50, 0.92);
+@define-color toast_fg_color #f7f9fd;
+@define-color thumbnail_bg_color #e3e7f0;
+@define-color thumbnail_fg_color #1c2532;
+
+@define-color borders #d5dae5;
+@define-color shade_color rgba(28, 37, 50, 0.06);
+@define-color scrollbar_outline_color rgba(255, 255, 255, 0.85);
+
+@define-color accent_color #4f6298;
+@define-color accent_bg_color #5b6fa8;
+@define-color accent_fg_color #f9fbff;
+@define-color destructive_color #a85454;
+@define-color destructive_bg_color #b36565;
+@define-color destructive_fg_color #fff8f8;
+@define-color success_color #437f67;
+@define-color success_bg_color #4d8f74;
+@define-color success_fg_color #f7fffb;
+@define-color warning_color #96702e;
+@define-color warning_bg_color #a8833d;
+@define-color warning_fg_color #fffaf0;
+@define-color error_color #a85252;
+@define-color error_bg_color #b36565;
+@define-color error_fg_color #fff8f8;
+
+window.kai-window {
+    background-image: linear-gradient(155deg, rgba(91, 111, 168, 0.10), transparent 46%);
+}
+
+.kai-sidebar {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(28, 37, 50, 0.10);
+    box-shadow: 0 18px 44px rgba(28, 37, 50, 0.13);
+}
+
+.kai-topbar {
+    background: rgba(243, 245, 250, 0.80);
+    border-bottom-color: rgba(28, 37, 50, 0.10);
+}
+
+.kai-nav-item {
+    color: rgba(28, 37, 50, 0.86);
+}
+
+.kai-nav-item:hover {
+    background: rgba(91, 111, 168, 0.09);
+    border-color: rgba(91, 111, 168, 0.13);
+}
+
+.kai-nav-item.active {
+    background: rgba(91, 111, 168, 0.16);
+    border-color: rgba(91, 111, 168, 0.24);
+    color: #16202c;
+}
+
+.kai-pill {
+    background: rgba(91, 111, 168, 0.10);
+    border-color: rgba(91, 111, 168, 0.20);
+    color: #1c2532;
+}
+
+.kai-agent-card {
+    background: rgba(91, 111, 168, 0.07);
+    border-color: rgba(91, 111, 168, 0.14);
+}
+
+.kai-hero-card {
+    background: rgba(91, 111, 168, 0.07);
+    border-color: rgba(91, 111, 168, 0.16);
+}
+
+.hint-card {
+    background: rgba(91, 111, 168, 0.09);
+    border-color: rgba(91, 111, 168, 0.18);
+}
+
+.text-scroll {
+    background: rgba(91, 111, 168, 0.05);
+    border-color: rgba(91, 111, 168, 0.12);
+}
+
+scrollbar slider {
+    background: rgba(28, 37, 50, 0.20);
+}
+
+scrollbar slider:hover {
+    background: rgba(28, 37, 50, 0.32);
+}
+
+.kai-badge {
+    color: #2c766d;
+    background: rgba(63, 156, 146, 0.13);
+    border-color: rgba(63, 156, 146, 0.30);
+}
+
+.wizard-card {
+    background: rgba(91, 111, 168, 0.06);
+    border-color: rgba(28, 37, 50, 0.12);
+}
+
+.wizard-point {
+    background: rgba(28, 37, 50, 0.035);
+}
+
+.wizard-note {
+    background: rgba(91, 111, 168, 0.09);
+    border-color: rgba(91, 111, 168, 0.20);
+}
+
+.wizard-scene {
+    background: rgba(255, 255, 255, 0.55);
+    border-color: rgba(28, 37, 50, 0.10);
+}
+
+.wizard-preview {
+    border-color: rgba(28, 37, 50, 0.16);
+}
